@@ -1,0 +1,20 @@
+version: '3.8'
+
+services:
+  bolsahayak:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: bolsahayak-ai
+    ports:
+      - "3000:3000"
+    environment:
+      - PORT=3000
+      - DATABASE_PATH=/app/backend/bolsahayak.db
+      - GEMINI_API_KEY=${GEMINI_API_KEY:-}
+    volumes:
+      - bolsahayak_data:/app/backend
+    restart: unless-stopped
+
+volumes:
+  bolsahayak_data:
